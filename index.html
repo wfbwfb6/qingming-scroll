@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1a16">
+  <title>虹桥过船 · 《清明上河图》局部动态演示</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">清明</span>
+      <div class="brand-text">
+        <h1>虹桥过船</h1>
+        <p>《清明上河图》局部动态演示 · 张择端本</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="stage-label" id="stageLabel">① 放桅稳船</span>
+      <button class="btn btn-ghost" id="btnInfo" title="关于本演示">说明</button>
+    </div>
+  </header>
+
+  <main class="viewport" id="viewport">
+    <div class="stage" id="stage">
+      <img class="layer base" id="baseImg" src="assets/images/hongqiao-clean.jpg" alt="清明上河图虹桥段">
+      <div class="layer water" id="waterLayer" aria-hidden="true"></div>
+
+      <!-- 漕船与船夫整体移动 -->
+      <div class="layer boat-group" id="boatGroup">
+        <img class="layer boat-hull" src="assets/images/boat-hull.png" alt="汴河漕船">
+        <img class="layer boat-brace" id="boatBrace" src="assets/images/boat-brace.png" alt="">
+        <img class="layer boat-mast" id="boatMast" src="assets/images/boat-mast.png" alt="放倒的人字桅杆">
+        <img class="layer fig boatman b1" src="assets/images/boatman_1.png" alt="船头篙师">
+        <img class="layer fig boatman b2" src="assets/images/boatman_2.png" alt="船中船夫">
+        <img class="layer fig boatman b3" src="assets/images/boatman_3.png" alt="船尾舵手">
+        <button class="hotspot boat-hs" data-id="boat" style="left:350px;top:235px;width:520px;height:165px" aria-label="放桅过桥漕船"></button>
+      </div>
+
+      <!-- 桥拱前景：船从桥洞下穿过时被自然遮挡 -->
+      <img class="layer bridge-front" src="assets/images/bridge-front.png" alt="虹桥桥拱">
+      <div class="layer crowd-layer" id="crowdLayer">
+        <img class="layer fig crowd c1" src="assets/images/crowd_1.png" alt="桥上行人">
+        <img class="layer fig crowd c2" src="assets/images/crowd_2.png" alt="桥上行人">
+        <img class="layer fig crowd c3" src="assets/images/crowd_3.png" alt="桥上行人">
+        <img class="layer fig crowd c4" src="assets/images/crowd_4.png" alt="桥上行人">
+      </div>
+
+      <!-- 热点 -->
+      <div class="layer hotspots" id="hotspots">
+        <button class="hotspot" data-id="bridge" style="left:250px;top:105px;width:330px;height:135px" aria-label="虹桥"></button>
+        <button class="hotspot" data-id="crowd" style="left:80px;top:100px;width:230px;height:150px" aria-label="桥上围观人群"></button>
+        <button class="hotspot" data-id="boatmen" style="left:360px;top:265px;width:260px;height:120px" aria-label="船工"></button>
+        <button class="hotspot" data-id="river" style="left:760px;top:340px;width:300px;height:150px" aria-label="汴河"></button>
+        <span class="pin pin-bridge" style="left:430px;top:150px">虹桥</span>
+        <span class="pin pin-boat" style="left:640px;top:320px">放桅漕船</span>
+        <span class="pin pin-crowd" style="left:215px;top:130px">围观人群</span>
+        <span class="pin pin-river" style="left:900px;top:410px">汴河</span>
+      </div>
+    </div>
+
+    <div class="guide" id="guide">
+      <div class="guide-row" id="guideContent">
+        <span class="guide-no" id="guideNo">01</span>
+        <div class="guide-text">
+          <strong id="guideTitle">放桅稳船</strong>
+          <span id="guideBody"></span>
+        </div>
+      </div>
+      <div class="guide-track"><div class="guide-fill" id="guideFill"></div></div>
+    </div>
+
+    <div class="hud" id="hud">
+      <span id="hudProgress">过船演示 · 0%</span>
+      <span class="sep">·</span>
+      <span id="hudZoom">100%</span>
+      <span class="sep">·</span>
+      <span>拖动浏览 / 滚轮或双指缩放</span>
+    </div>
+
+    <aside class="info-card" id="infoCard" hidden>
+      <div class="card-head" id="cardHead">
+        <span class="card-tag" id="cardTag">地标</span>
+        <button class="card-close" id="cardClose" aria-label="关闭">×</button>
+      </div>
+      <h2 id="cardTitle"></h2>
+      <p class="card-meta" id="cardMeta"></p>
+      <p class="card-body" id="cardBody"></p>
+      <p class="card-src" id="cardSrc"></p>
+    </aside>
+  </main>
+
+  <footer class="toolbar">
+    <button class="btn primary" id="btnPlay">⏸ 暂停动画</button>
+    <button class="btn" id="btnReplay">↺ 重播过船</button>
+    <button class="btn active" id="btnGuide">📖 导览字幕</button>
+    <button class="btn" id="btnStatic">🖼 对照原画</button>
+    <button class="btn" id="btnSpeed">速度 1×</button>
+    <button class="btn" id="btnZoomIn">＋</button>
+    <button class="btn" id="btnZoomOut">－</button>
+    <button class="btn" id="btnReset">复位</button>
+    <button class="btn" id="btnFull">全屏</button>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
